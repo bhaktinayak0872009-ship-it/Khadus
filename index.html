@@ -1,0 +1,242 @@
+<!DOCTYPE html><html>
+<head>
+<title>Sorry My Hubbby ❤️</title><style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffc0cb;
+text-align:center;
+overflow:hidden;
+}
+
+/* lock screen */
+
+#lockscreen{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+input{
+font-size:22px;
+padding:10px;
+border-radius:10px;
+border:none;
+text-align:center;
+}
+
+/* main page */
+
+#main{
+display:none;
+margin-top:60px;
+}
+
+#message{
+font-size:22px;
+width:80%;
+margin:auto;
+min-height:120px;
+}
+
+/* love animation */
+
+.love{
+font-size:30px;
+color:red;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh);}
+}
+
+/* gift popup */
+
+#popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+}
+
+.popup-content{
+background:white;
+width:300px;
+padding:20px;
+border-radius:15px;
+margin:120px auto;
+}
+
+.popup-content img{
+width:200px;
+border-radius:10px;
+}
+
+/* love letter */
+
+#letter{
+display:none;
+background:white;
+width:300px;
+margin:40px auto;
+padding:20px;
+border-radius:15px;
+animation:openLetter 1s;
+}
+
+@keyframes openLetter{
+from{transform:scale(0)}
+to{transform:scale(1)}
+}
+
+/* fireworks */
+
+.firework{
+position:fixed;
+font-size:30px;
+animation:boom 1s forwards;
+}
+
+@keyframes boom{
+0%{opacity:1; transform:scale(1);}
+100%{opacity:0; transform:scale(3);}
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:10px;
+margin-top:10px;
+}
+
+</style></head><body><!-- lock screen --><div id="lockscreen"><h2>🔒 Enter Password</h2><input type="password" id="password"><br><br>
+
+<button onclick="unlock()">Unlock ❤️</button>
+
+</div><!-- main --><div id="main"><h1>Sorry My Hubbby ❤️</h1><div id="message"></div><br><div class="love">I LOVE YOU 💖</div><br><button onclick="showGift()">Open Gift 🎁</button>
+
+<br><button onclick="forgive()">💍 Will You Forgive Me?</button>
+
+</div><!-- gift popup --><div id="popup"><div class="popup-content"><h2>Your Gift ❤️</h2><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsRmtzuQ8BjbMQZaMeXfjEP3knKBzyH6iJYp1qyTC_9rB6mVWcEBrT5SfxfHzfF-Qom8pFTpua4d6UAETuQAsLruWBdXKqLwmVP_LAfzALtJHk2UzlCk3CEF2WFWysBBNn7neEyF6ycZF7d2a6698Uca2u1jWfwzbCIh4K8yaTeK_DRdq_2_2ixHtdtZI/s320/1000048337.png"><br><br>
+
+<button onclick="closeGift()">Close</button>
+
+</div></div><!-- love letter --><div id="letter"><h2>💌 Love Letter</h2><p>
+My love,  
+I'm truly sorry for hurting you.  
+You are the most precious person in my life.  
+I promise to always care for you and never let you feel sad again.  
+Please forgive me ❤️
+</p></div><script>
+
+/* unlock */
+
+function unlock(){
+
+var pass=document.getElementById("password").value;
+
+if(pass=="ump"){
+document.getElementById("lockscreen").style.display="none";
+document.getElementById("main").style.display="block";
+typeMessage();
+}else{
+alert("Wrong Password ❤️");
+}
+
+}
+
+/* typing message */
+
+var text="I'm really sorry... You mean everything to me. Please forgive me. Without you my life feels empty ❤️";
+
+var i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeMessage,50);
+}
+
+}
+
+/* hearts */
+
+function createHeart(){
+
+var heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},5000);
+
+}
+
+setInterval(createHeart,300);
+
+
+/* gift */
+
+function showGift(){
+document.getElementById("popup").style.display="block";
+}
+
+function closeGift(){
+document.getElementById("popup").style.display="none";
+}
+
+/* forgive */
+
+function forgive(){
+
+document.getElementById("letter").style.display="block";
+
+for(let i=0;i<20;i++){
+let fire=document.createElement("div");
+fire.className="firework";
+fire.innerHTML="🎆";
+fire.style.left=Math.random()*100+"vw";
+fire.style.top=Math.random()*80+"vh";
+document.body.appendChild(fire);
+
+setTimeout(()=>{fire.remove();},1000);
+}
+
+}
+
+</script></body>
+</html>
